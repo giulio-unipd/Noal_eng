@@ -1,0 +1,186 @@
+Summary,Issue Type,Description,Priority,Labels,Epic Name,Epic Link
+"[EPIC-1] Urban Grid & City Setup",Epic,"Covers city initialization, building placement on the urban grid, and demolition of existing structures.",High,epic city-setup grid,"Urban Grid & City Setup",
+"[EPIC-2] Domain Model & City State",Epic,"Defines the central City State object, resource tracking (electricity and water), and the Citizen Satisfaction Indices model that drives derived global metrics.",High,epic domain-model city-state,"Domain Model & City State",
+"[EPIC-3] Simulation Engine",Epic,"Covers building creation via Factory Pattern, the tick-based simulation loop, and enforcement of spatial and resource growth rules.",High,epic simulation engine,"Simulation Engine",
+"[EPIC-4] Policy & Strategy System",Epic,"Implements interchangeable city policies via the Strategy Pattern, allowing dynamic changes to how Satisfaction Indices and global metrics are computed.",High,epic policy strategy-pattern,"Policy & Strategy System",
+"[EPIC-5] Persistence",Epic,"Covers saving and loading the full City State (metrics, Satisfaction Indices, grid, policy) to and from a JSON file.",High,epic persistence file-io,"Persistence",
+"[EPIC-6] Dashboard & Observability",Epic,"Covers the real-time dashboard, simulation event log, and dynamic random events — all implemented via the Observer Pattern.",High,epic ui dashboard observer-pattern,"Dashboard & Observability",
+"[US-01] Initialize a New City Simulation",Story,"As a city planner, I want to create a new empty city with default parameters, so that I can start a fresh simulation from a clean and well-defined state.
+
+Description:
+The system allows the creation of a new city simulation with a predefined grid size (20x20), an initial budget, zero population, and all City State data initialized to default values. This includes direct global metrics (Budget, Population, Pollution) and Satisfaction Indices (Jobs, Health, Safety), from which Happiness is derived.
+
+Acceptance Criteria:
+- A ""New City"" command creates an empty 20x20 grid with a default initial budget
+- Direct global metrics (Population, Budget, Pollution) are initialized to defined default values
+- Satisfaction Indices (Jobs, Health, Safety) are initialized to their default values (e.g. 50/100)
+- Happiness is derived from Health and Safety indices and is not stored as an independent metric
+- The grid contains no buildings or infrastructure
+- The simulation tick counter is initialized to zero",High,city initialization grid,,"Urban Grid & City Setup"
+"[US-02] Place Buildings and Infrastructure on the Grid",Story,"As a city planner, I want to place residential, industrial, commercial buildings, and infrastructure (power plants, parks, roads) on the grid, so that I can grow the population, generate income, and support citizen well-being.
+
+Description:
+The user can place any supported entity type on an empty grid cell, provided the budget is sufficient and the cell is unoccupied. Construction cost is deducted from the City State immediately. A building (other than roads) must be connected to the road network. Each entity type has distinct effects on Satisfaction Indices and direct metrics applied at every simulation tick. Industrial buildings placed within 2 cells of residential buildings apply a negative modifier to the Health index.
+
+Acceptance Criteria:
+- I can place residential buildings, factories, shops, power plants, parks, and roads on empty cells
+- A building (except roads) must be adjacent to the road network; otherwise placement is rejected with an error message
+- Construction cost is deducted from the City State budget; insufficient budget causes placement rejection with an error message
+- An occupied cell cannot accept a second entity
+- Factories increase Budget and Pollution per tick and contribute positively to the Jobs index; shops contribute positively to the Jobs and Health indices per tick
+- Parks decrease Budget per tick and increase the Health and Safety indices per tick
+- Industrial buildings placed within 2 cells of a residential building apply a configurable negative modifier to the Health index
+- Power plants produce electricity per tick; residential population growth requires a power plant within the configured radius
+- All entity types are visually distinguishable on the grid",High,grid placement buildings infrastructure economy,,"Urban Grid & City Setup"
+"[US-03] Maintain a Global City State",Story,"As a simulation engine, I want a central City State object to hold all global metrics and satisfaction indices, so that buildings, policies, and rules interact through a single consistent shared state.
+
+Description:
+The City State is the central domain object of the simulation. It holds two layers of data: (1) direct global metrics — Budget, Population, Pollution — updated each tick by buildings and resource accounting; and (2) Satisfaction Indices — Jobs, Health, Safety — updated each tick by buildings and the active policy. Happiness is a derived metric computed from Health and Safety; Population growth per tick is computed from the Jobs index. No building or subsystem stores global data internally; all updates flow through controlled accessor methods.
+
+Causal chain: Buildings and Policies → Satisfaction Indices (Jobs, Health, Safety) → Derived metrics (Happiness, Population growth).
+
+Acceptance Criteria:
+- City State holds direct global metrics: Budget, Population, Pollution
+- City State holds Satisfaction Indices: Jobs, Health, Safety (values in range 0–100)
+- Happiness is a derived metric computed as a configurable function of Health and Safety; it is not stored as an independent field
+- Population growth per tick is computed as a configurable function of the Jobs index
+- Buildings and policies update only the City State, never each other directly
+- No building stores global city data internally
+- City State exposes controlled methods for updates (no direct field access from outside)
+- Unit tests verify: correct derivation of Happiness from Health and Safety; correct derivation of Population growth from Jobs",High,architecture city-state domain-model,,"Domain Model & City State"
+"[US-04] Create Buildings via Factory Pattern",Story,"As a simulation engine, I want to create buildings using a Factory component, so that the engine is decoupled from concrete building classes and new building types can be added without modifying engine code.
+
+Description:
+Building instantiation is delegated to a BuildingFactory (or equivalent). The simulation engine only knows the abstract Building type. Adding a new building type requires creating a new class and registering it with the factory — no changes to the engine are needed (Open/Closed Principle).
+
+Acceptance Criteria:
+- A Factory class is responsible for instantiating all building types (Residential, Industrial, Commercial, PowerPlant, Park, Road)
+- The engine references only the abstract Building interface or class, never a concrete type
+- Adding a new building type does not require modifying the engine or factory core logic
+- Unit tests verify that the factory returns the correct concrete type for each building category",High,architecture factory-pattern design-patterns,,"Simulation Engine"
+"[US-05] Advance the Simulation with a Tick",Story,"As a city planner, I want to advance the simulation by one time unit (tick), so that the city evolves over time and I can observe the effects of my decisions.
+
+Description:
+A ""Next Tick"" command advances the simulation by one month. During a tick the engine executes the following deterministic update sequence: (1) buildings apply their effects to the City State (Budget, Pollution, Satisfaction Indices); (2) the active policy applies its modifiers to the index weights; (3) derived metrics (Happiness, Population growth) are recomputed from the updated indices; (4) spatial and resource growth rules are evaluated; (5) all registered observers (dashboard, logger) are notified.
+
+Acceptance Criteria:
+- A ""Next Tick"" command exists (button or CLI)
+- The engine iterates all grid entities and updates Budget, Pollution, and Satisfaction Indices
+- After index updates, Happiness and Population growth are recomputed from the indices
+- Spatial and resource growth rules are evaluated after metric updates
+- All observers (dashboard, event log) are notified after the City State is fully updated
+- The current tick number is visible in the dashboard
+- The order of updates is deterministic and documented",High,simulation engine tick,,"Simulation Engine"
+"[US-06] Enforce Spatial Growth and Resource Rules",Story,"As a simulation engine, I want to apply spatial and resource-based urban rules during each tick, so that city growth follows logical infrastructure constraints.
+
+Description:
+The engine evaluates spatial and resource rules after applying building effects. Residential buildings only contribute to Population growth if: (a) a power plant is within the configured radius, and (b) total electricity and water supply in the City State is sufficient to cover demand. Rule violations are logged in the event log.
+
+Acceptance Criteria:
+- Residential buildings do not contribute to Population growth if no power plant exists within the configured radius (default: 3 cells)
+- Residential buildings do not contribute to Population growth if total electricity or water supply is insufficient to cover current demand
+- The engine checks rules for every relevant cell at every tick
+- The radius for proximity checks is configurable",High,simulation engine rules infrastructure,,"Simulation Engine"
+"[US-07] Activate City Policies (Strategy Pattern)",Story,"As a city planner, I want to activate different city policies, so that I can dynamically influence how Satisfaction Indices and global metrics are computed without altering the simulation engine.
+
+Description:
+The system supports at least two interchangeable city policies implemented via the Strategy Pattern. Each policy defines how building effects are weighted against Satisfaction Indices (Jobs, Health, Safety) and how Budget and Pollution scale per tick. The engine depends only on a policy interface; adding a new policy requires only a new Strategy class — no existing class is modified (Open/Closed Principle).
+
+Acceptance Criteria:
+- At least 2 policies are available: Industrial Expansion (boosts Jobs and Budget, increases Pollution) and Environmental Tax (boosts Health and Safety, reduces Pollution, penalises Budget)
+- Only one policy is active at a time; it can be changed at runtime by the user
+- Changing the active policy affects index weight calculations from the next tick onward
+- The active policy is visible in the dashboard
+- The engine depends only on a policy interface; adding a new policy requires only a new Strategy class without modifying the engine or existing policies
+- Unit tests verify that each policy produces the expected changes to Satisfaction Indices and derived metrics",High,policy strategy-pattern design-patterns,,"Policy & Strategy System"
+"[US-08] View Real-Time Dashboard",Story,"As a city planner, I want to see a real-time dashboard showing global metrics and satisfaction indices, so that I can monitor city health and evaluate my decisions at a glance.
+
+Description:
+A graphical dashboard (Java Swing or JavaFX) displays the full City State: direct global metrics (Budget, Population, Pollution), Satisfaction Indices (Jobs, Health, Safety), and the derived Happiness value. The dashboard is an Observer of the City State and is notified automatically after each tick or user action, with no direct dependency on domain logic (MVC/Clean Architecture).
+
+Acceptance Criteria:
+- The dashboard displays Budget, Population, and Pollution in real time
+- Satisfaction Indices (Jobs, Health, Safety) are displayed alongside global metrics
+- Happiness (derived from Health and Safety) is displayed and updated after each tick
+- Values update automatically after each tick and each placement/demolition action
+- The dashboard is strictly separated from domain logic via interfaces (MVC or Observer pattern)
+- A chart shows the historical trend of each metric and index across ticks
+- The active city policy is shown in the dashboard header",High,ui dashboard observer-pattern mvc,,"Dashboard & Observability"
+"[US-09] View Simulation Event Log",Story,"As a city planner, I want to see a log of events that occurred during each tick, so that I can understand what changed and why at each step of the simulation.
+
+Description:
+A StatusLogger component observes the City State and records events per tick: delta values for all metrics and indices, rule violations, policy changes, and random events. It implements the Observer Pattern, keeping the engine fully decoupled from logging concerns.
+
+Acceptance Criteria:
+- After each tick the log records delta values for Budget, Population, Pollution, Happiness, and all three Satisfaction Indices
+- Spatial and resource rule violations are recorded with the affected cell coordinates and rule type
+- Policy changes are recorded with the old and new policy names
+- The log is visible in the dashboard panel and browsable for previous ticks
+- The logger is implemented as an Observer of the City State (no direct coupling to the engine)",Medium,ui logging observer-pattern,,"Dashboard & Observability"
+"[US-10] Save City State to File",Story,"As a city planner, I want to save the current simulation state to a JSON file, so that I can resume the session later without losing progress.
+
+Description:
+The system serializes the full City State — grid layout, building types, direct global metrics (Budget, Population, Pollution), Satisfaction Indices (Jobs, Health, Safety), current tick, and active policy — to a JSON file using Jackson Databind.
+
+Acceptance Criteria:
+- A ""Save City"" command exists in the dashboard
+- The JSON file contains: full grid (cell positions and entity types), global metrics, Satisfaction Indices, tick number, and active policy name
+- The file is saved to a user-specified or default path
+- A success message is displayed after saving; an error message is shown if saving fails
+- The saved file can be reopened and deserialized without data loss",High,persistence file-io save jackson,,"Persistence"
+"[US-11] Load City State from File",Story,"As a city planner, I want to load a previously saved city from a JSON file, so that I can continue a session exactly where I left off.
+
+Description:
+The system deserializes a saved JSON file and reconstructs the full City State, including grid layout, buildings, global metrics, Satisfaction Indices, tick number, and active policy. After loading, the simulation is immediately operational.
+
+Acceptance Criteria:
+- A ""Load City"" command exists in the dashboard
+- The system restores the grid, global metrics, Satisfaction Indices, tick number, and active policy exactly as saved
+- If the file is missing or malformed, a clear error message is displayed and no state is modified
+- After a successful load, the dashboard reflects the restored state and the simulation can proceed from the next tick",High,persistence file-io load jackson,,"Persistence"
+"[US-12] Demolish Buildings",Story,"As a city planner, I want to demolish a building or infrastructure on the grid, so that I can reorganize the city layout and free up space for new construction.
+
+Description:
+The user selects an occupied cell and issues a demolish command. The building is removed from the grid, a partial budget refund is applied to the City State, and all metrics and Satisfaction Indices are recalculated for the next tick.
+
+Acceptance Criteria:
+- I can select any occupied cell and demolish the entity
+- Demolition refunds a configurable percentage of the original construction cost to the budget
+- City State metrics and Satisfaction Indices are recalculated after demolition
+- The cell returns to empty status and is available for new construction
+- Demolition of infrastructure (e.g., a power plant or water tower) may trigger spatial or resource rule violations in adjacent residential cells",Medium,grid demolition,,"Urban Grid & City Setup"
+"[US-13] Manage City Resources (Electricity and Water)",Story,"As a city planner, I want buildings to require and consume electricity and water, so that infrastructure planning is a realistic constraint on city growth.
+
+Description:
+Electricity and water are tracked as resource metrics in the City State. Infrastructure buildings (Power Plant, Water Tower) produce resources per tick; residential, commercial, and industrial buildings consume them. Insufficient resources constrain residential population growth (enforced by the rules in US-06) and are flagged in the event log.
+
+Acceptance Criteria:
+- Electricity and water levels are tracked in the City State and updated each tick
+- Power Plants produce a defined amount of electricity per tick; Water Towers produce a defined amount of water per tick
+- Residential, commercial, and industrial buildings each consume a defined amount of electricity and water per tick
+- If total consumption exceeds total production, a resource deficit is recorded in the event log and population growth is constrained per US-06
+- Resource levels are displayed on the dashboard and updated after each tick",Medium,simulation resources infrastructure,,"Domain Model & City State"
+"[US-14] Dynamic Random Events",Story,"As a city planner, I want the simulation to generate random events (e.g., Fires, Economic Crashes, Heatwaves), so that I must adapt my strategy to unexpected challenges.
+
+Description:
+Random events are triggered with a configurable probability during ticks. Each event is dispatched via the Observer Pattern, notifying all relevant buildings or subsystems of the effect without direct coupling to the engine. Events are also recorded in the event log.
+
+Acceptance Criteria:
+- At least 3 event types are implemented: Fire, Economic Crash, Heatwave
+- Events are triggered randomly with a configurable probability per tick
+- A Heatwave doubles electricity consumption for all buildings for a single tick
+- A Fire removes one or more buildings from the grid and reduces the budget
+- All events are reported in the event log with their effect on metrics and Satisfaction Indices",Low,events observer-pattern,,"Dashboard & Observability"
+"[US-15] Citizen Satisfaction Indices Model",Story,"As a simulation engine, I want to compute Happiness and Population growth from Satisfaction Indices (Jobs, Health, Safety), so that global metrics emerge from a realistic causal chain driven by buildings and policies rather than from isolated global values.
+
+Description:
+The City State (US-03) holds three Satisfaction Indices: Jobs, Health, and Safety. This story specifies how buildings and policies update those indices each tick, and how Happiness and Population growth are then derived from them. The causal chain is: Buildings and Policies → Satisfaction Indices (Jobs, Health, Safety) → Derived Global Metrics (Happiness, Population growth). Adding new buildings or policies that affect satisfaction requires no changes to existing index-update logic (Open/Closed Principle).
+
+Acceptance Criteria:
+- Satisfaction Indices (Jobs, Health, Safety) are held in the City State with values in range 0–100 (per US-03)
+- Factories increase Jobs but decrease Health per tick; Parks increase Health and Safety per tick; shops increase Jobs and Health per tick
+- Each active policy modifies index weights: Industrial Expansion boosts Jobs; Environmental Tax boosts Health and Safety
+- Happiness per tick is computed as a configurable weighted function of Health and Safety
+- Population growth per tick is computed as a configurable function of the Jobs index
+- The dashboard displays all three indices alongside global metrics (per US-08)
+- Unit tests verify the causal chain for at least two building configurations and two policies",Medium,citizens domain-model strategy-pattern,,"Domain Model & City State"

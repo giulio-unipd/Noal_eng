@@ -1,0 +1,18 @@
+# Maven build output
+**/target/
+
+# CityState Load and Save
+data/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db

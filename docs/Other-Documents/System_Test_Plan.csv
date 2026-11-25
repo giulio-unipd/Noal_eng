@@ -1,0 +1,612 @@
+Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Description,Environment,Watchers,Watchers,Watchers Id,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Outward issue link (Test),Attachment,Custom field (Development),Custom field (Issue color),Custom field (Project),Custom field (Rank),Sprint,Sprint,Custom field (Start date),Custom field (Story point estimate),Custom field (Team),Custom field (Vulnerability),Custom field (Vulnerability),Comment,Status Category,Status Category Changed
+[TC-01.01] Create new city with default grid and budget,SCL-53,10193,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:12 AM,31/May/26 12:16 PM,25/May/26 8:12 AM,,0,"Objective: verify that the New City command correctly initializes the simulation with default parameters.
+
+Steps:
+1. Launch the application
+2. Execute the ""New City"" command
+3. Verify the grid dimensions
+4. Verify the initial budget value
+5. Verify that the grid is empty (no buildings present)
+
+Expected:
+- Grid dimensions are 20x20
+- Budget is set to the default value defined in configuration
+- No cell contains buildings or infrastructure
+- Tick counter is zero",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-33,,,,,0|i0005r:,Week 4,,,,,,,,Done,25/May/26 8:12 AM
+[TC-01.02] Global metrics and Satisfaction Indices initialized to default values,SCL-54,10194,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:13 AM,18/May/26 8:57 AM,25/May/26 8:13 AM,,0,"Objective: verify that all direct metrics and satisfaction indices are correctly initialized when a new city is created.
+
+Steps:
+1. Execute the ""New City"" command
+2. Read Population, Budget, Pollution values from the dashboard
+3. Read Jobs, Health, Safety values from the dashboard
+4. Read the Happiness value from the dashboard
+
+Expected:
+- Population = 0
+- Budget = configured default value
+- Pollution = 0
+- Jobs, Health, Safety = 50/100 (default)
+- Happiness is computed as a derived function of Health and Safety; it is not an independent field
+- Tick counter = 0",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-33,,,,,0|i0005z:,Week 4,,,,,,,,Done,25/May/26 8:13 AM
+[TC-02.01] Place a building on an empty cell with sufficient budget,SCL-55,10195,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:15 AM,,25/May/26 8:15 AM,,0,"Objective: verify correct placement of a building on an empty cell connected to the road network.
+
+Steps:
+1. Create a new city
+2. Place a Road on a cell
+3. Place a residential building on a cell adjacent to the road
+4. Verify the cell status and budget
+
+Expected:
+- The building is visible on the grid in the selected cell
+- The construction cost has been deducted from the budget
+- The cell is marked as occupied",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-34,,,,,0|i00067:,Week 4,,,,,,,,Done,25/May/26 8:15 AM
+[TC-02.02] Reject placement on an already occupied cell,SCL-56,10196,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:16 AM,,25/May/26 8:16 AM,,0,"Objective: verify that the system rejects placement on an occupied cell.
+
+Steps:
+1. Create a new city
+2. Place a road on a cell
+3. Attempt to place another building on the same cell
+
+Expected:
+- Placement is rejected
+- An error message is shown indicating the cell is already occupied
+- The budget is not modified",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-34,,,,,0|i0006f:,Week 4,,,,,,,,Done,25/May/26 8:16 AM
+[TC-02.03] Reject placement without road network connection,SCL-57,10197,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:17 AM,,25/May/26 8:17 AM,,0,"Objective: verify that a building (other than Road) cannot be placed if not adjacent to the road network.
+
+Steps:
+1. Create a new city
+2. Attempt to place a residential building on a cell not adjacent to any road
+
+Expected:
+- Placement is rejected
+- An error message related to missing road connection is shown
+- The budget is not modified",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-34,,,,,0|i0006n:,Week 4,,,,,,,,Done,25/May/26 8:17 AM
+[TC-02.04] Reject placement with insufficient budget,SCL-58,10198,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:18 AM,,25/May/26 8:18 AM,,0,"Objective: verify that the system rejects placement when the budget is insufficient.
+
+Steps:
+1. Create a new city
+2. Place buildings until the budget is nearly exhausted
+3. Attempt to place an additional expensive building
+
+Expected:
+- Placement is rejected
+- An error message related to insufficient budget is shown
+- The budget is not modified",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-34,,,,,0|i0006v:,Week 4,,,,,,,,Done,25/May/26 8:18 AM
+[TC-02.05] All building types are placeable and visually distinguishable,SCL-59,10199,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:19 AM,,25/May/26 8:19 AM,,0,"Objective: verify that every entity type can be placed and is visually distinguishable on the grid.
+
+Steps:
+1. Create a new city
+2. Place a Road
+3. Place adjacent to the road: Residential, Industrial, Commercial, PowerPlant, Park, WaterTower
+4. Observe the grid
+
+Expected:
+- Every building type is placed correctly
+- Each type is visually distinguishable from the others on the grid",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-34,,,,,0|i00073:,Week 4,,,,,,,,Done,25/May/26 8:19 AM
+[TC-02.06] Health penalty for industrial building near residential,SCL-60,10200,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:21 AM,,25/May/26 8:21 AM,,0,"Objective: verify that an industrial building placed within 2 cells of a residential building applies a negative modifier to the Health index.
+
+Steps:
+1. Create a new city with roads
+2. Place a residential building
+3. Place an industrial building at distance ≤ 2 cells from the residential one
+4. Advance one tick
+5. Verify the Health index value
+
+Expected:
+- The Health index is lower compared to a scenario without industrial proximity
+- The negative modifier is configurable",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-34,,,,,0|i0007b:,Week 4,,,,,,,,Done,25/May/26 8:21 AM
+"[TC-02.07] Per-tick effects of buildings on Budget, Pollution, and Indices",SCL-61,10201,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:24 AM,,25/May/26 8:24 AM,,0,"Objective: verify that each building type applies correct effects on metrics and indices at every tick.
+
+Steps:
+1. Create a new city with roads and a PowerPlant
+2. Place an Industrial building, record metrics
+3. Advance one tick, record Budget, Pollution, Jobs
+4. Repeat with Commercial, Park, Residential
+
+Expected:
+- Industrial: Budget increases, Pollution increases, Jobs increases
+- Commercial: Jobs and Health increase
+- Park: Budget decreases, Health and Safety increase
+- Deltas correspond to configured values",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-34,,,,,0|i0007j:,Week 4,,,,,,,,Done,25/May/26 8:24 AM
+[TC-03.01] City State contains all metrics and indices,SCL-62,10202,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,20/May/26 10:45 PM,,20/May/26 10:45 PM,,0,"Objective: verify that the City State object exposes all required fields.
+
+Steps:
+1. Create a new city
+2. Inspect the dashboard for Budget, Population, Pollution
+3. Inspect Jobs, Health, Safety
+4. Inspect Happiness
+
+Expected:
+- Budget, Population, Pollution are present as direct metrics
+- Jobs, Health, Safety are present as Satisfaction Indices with values in the range 0-100
+- Happiness is present as a derived metric",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-35,,,,,0|i0007r:,Week 4,,,,,,,,Done,20/May/26 10:45 PM
+[TC-03.02] Happiness derived from Health and Safety,SCL-63,10203,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,27/May/26 11:42 AM,30/May/26 11:10 AM,27/May/26 11:42 AM,,0,"Objective: verify that Happiness is correctly computed as a function of Health and Safety, and is not an independent field.
+
+Steps:
+1. Create a new city
+2. Place buildings that modify Health and Safety (e.g. Park)
+3. Advance several ticks
+4. Verify that Happiness matches the configured formula f(Health, Safety)
+
+Expected:
+- Happiness = configured function of Health and Safety
+- Changing only Health or Safety causes Happiness to change accordingly
+- Happiness cannot be modified directly",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-35,,,,,0|i0007z:,Week 4,Week 5,,,,,,,Done,27/May/26 11:42 AM
+[TC-03.03] Population growth derived from Jobs index,SCL-64,10204,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,27/May/26 4:20 PM,,27/May/26 4:20 PM,,0,"Objective: verify that population growth is computed as a function of the Jobs index.
+
+Steps:
+1. Create a new city with roads, PowerPlant, and WaterTower
+2. Place buildings that increase Jobs (Industrial, Commercial)
+3. Advance several ticks
+4. Compare Population growth with the Jobs index value
+
+Expected:
+- Population growth per tick matches the configured function g(Jobs)
+- Without buildings that increase Jobs, population does not grow",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-35,,,,,0|i00087:,Week 4,Week 5,,,,,,,Done,27/May/26 4:20 PM
+[TC-03.04] City State updates via controlled methods,SCL-65,10205,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 10:32 AM,,25/May/26 10:32 AM,,0,"Objective: verify that no building directly modifies City State fields and that all updates go through controlled methods.
+
+Steps:
+1. Examine the source code of concrete building classes
+2. Verify that no building directly accesses CityState fields
+3. Verify that all updates occur only through setter/update methods
+
+Expected:
+- All City State updates use public methods exposed by the interface
+- No building stores global city data internally",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-35,,,,,0|i0008f:,Week 4,,,,,,,,Done,25/May/26 10:32 AM
+[TC-04.01] Factory creates all building types,SCL-66,10206,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,20/May/26 11:26 PM,,20/May/26 10:52 PM,,0,"Objective: verify that BuildingFactory correctly instantiates every building type.
+
+Steps:
+1. Invoke BuildingFactory.createBuilding() for each BuildingType: RESIDENTIAL, INDUSTRIAL, COMMERCIAL, POWER_PLANT, PARK, ROAD, WATER_TOWER
+2. Verify the concrete type of the returned object
+
+Expected:
+- For each BuildingType the factory returns the correct concrete instance (ResidentialBuilding, IndustrialBuilding, etc.)
+- The returned type is always a subtype of Building",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-36,,,,,0|i0008n:,Week 4,,,,,,,,Done,20/May/26 10:52 PM
+[TC-04.02] Engine decoupled from concrete building types,SCL-67,10207,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,20/May/26 11:26 PM,,20/May/26 10:56 PM,,0,"Objective: verify that SimulationEngine never directly references concrete Building classes.
+
+Steps:
+1. Examine the source code of SimulationEngine
+2. Search for references to concrete classes (ResidentialBuilding, IndustrialBuilding, etc.)
+3. Verify that the engine uses only the abstract Building interface/class
+
+Expected:
+- SimulationEngine does not import or reference any concrete Building type
+- All interactions occur through the Building abstraction",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-36,,,,,0|i0008v:,Week 4,,,,,,,,Done,20/May/26 10:56 PM
+[TC-04.03] New building type added without modifying the engine,SCL-68,10208,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,20/May/26 11:26 PM,,20/May/26 10:59 PM,,0,"Objective: verify that adding a new building type requires no changes to the engine code.
+
+Steps:
+1. Create a new building class (e.g. Hospital) that extends Building
+2. Register the new type in BuildingFactory
+3. Verify that SimulationEngine handles the new type without modifications
+
+Expected:
+- The new building can be placed and participates in the simulation
+- No engine file was modified (Open/Closed Principle)",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-36,,,,,0|i00093:,Week 4,,,,,,,,Done,20/May/26 10:59 PM
+[TC-05.01] Advance one tick with metrics update,SCL-69,10209,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,22/May/26 12:32 PM,,22/May/26 12:32 PM,,0,"Objective: verify that the Next Tick command correctly updates all metrics.
+
+Steps:
+1. Create a new city with roads, a PowerPlant, and an Industrial building
+2. Record Budget, Population, Pollution, Jobs, Health, Safety, Happiness values
+3. Press ""Next Tick""
+4. Compare new values with the previous ones
+
+Expected:
+- Budget has changed according to the Industrial building's effects
+- Pollution has increased
+- Jobs has increased
+- Happiness and Population growth are recomputed from the updated indices
+- Tick counter is incremented by 1",,Giulio Sacchetto,Jacopo Fraccaro,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,SCL-37,21/May/26 10:27 AM;ug:1c14737c-c1ea-4fcd-9541-b8d0a1e3db93;image-20260520-213558.png;https://noaleng.atlassian.net/rest/api/3/attachment/content/10033,,,,0|i0009b:,Week 4,,,,,,,"20/May/26 11:07 PM;712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1;nonostante la pollution sia a livelli enormi, la salute delle persone rimane ottima quando invece dovrebbe diminuire[~accountid:712020:1af024eb-f650-45f8-9bf5-426708cd0f24] 
+
+
+
+aggiungo anche che 
+
+!image-20260520-213558.png|width=250,alt=""image-20260520-213558.png""!
+
+andando a provare alcuni casi limite, come in foto, mi sono accorto che quando la strada rimane di due blocchi e rimane solo una power_plant, una water tower e una residential, entra in automatico l’auto build nonostante non sia stato attivato",Done,22/May/26 12:32 PM
+[TC-05.02] Deterministic update order within a tick,SCL-70,10210,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,21/May/26 10:27 AM,,21/May/26 10:27 AM,,0,"Objective: verify that the update order during a tick is deterministic and documented.
+
+Steps:
+1. Create a city with multiple building types and an active policy
+2. Advance one tick
+3. Verify in the event log that the sequence is: (1) building effects, (2) policy, (3) derived metrics, (4) spatial rules, (5) observer notification
+
+Expected:
+- The update order matches the sequence documented in the design document
+- Repeated executions with the same state produce the same result",,Giulio Sacchetto,Jacopo Fraccaro,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,SCL-37,,,,,0|i0009j:,Week 4,,,,,,,,Done,21/May/26 10:27 AM
+[TC-05.03] Observer notified after complete tick update,SCL-71,10211,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,20/May/26 11:26 PM,,20/May/26 11:26 PM,,0,"Objective: verify that the dashboard and logger are notified only after the City State is fully updated.
+
+Steps:
+1. Create a city with buildings
+2. Advance one tick
+3. Verify that the dashboard shows final values (not intermediate ones)
+4. Verify that the event log contains the correct deltas
+
+Expected:
+- The dashboard reflects the final state of the tick
+- The event log contains all deltas for Budget, Population, Pollution, Happiness, and all indices",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-37,,,,,0|i0009r:,Week 4,,,,,,,,Done,20/May/26 11:26 PM
+[TC-06.01] Population growth blocked without PowerPlant in radius,SCL-72,10212,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,22/May/26 12:39 PM,,21/May/26 10:57 AM,,0,"Objective: verify that a residential building does not contribute to population growth if no PowerPlant exists within the configured radius.
+
+Steps:
+
+# Create a new city with roads
+# Place a residential building
+# Do not place any PowerPlant (or place one beyond the 3-cell radius)
+# Advance several ticks
+
+Expected:
+
+* Population does not grow",,Giulio Sacchetto,Jacopo Fraccaro,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,SCL-38,,,,,0|i0009z:,Week 4,,,,,,,,Done,21/May/26 10:57 AM
+[TC-06.02] Population growth blocked with insufficient resources,SCL-73,10213,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,22/May/26 12:39 PM,,21/May/26 9:07 AM,,0,"Objective: verify that population growth is blocked when electricity or water supply is insufficient.
+
+Steps:
+1. Create a city with roads, a PowerPlant, and many residential buildings that exceed resource capacity
+2. Do not place a WaterTower (or place too few)
+3. Advance several ticks
+
+Expected:
+
+* Population does not grow for residential buildings with insufficient resources",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-38,,,,,0|i000a7:,Week 4,,,,,,,,Done,21/May/26 9:07 AM
+[TC-06.03] Configurable proximity radius,SCL-74,10214,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,22/May/26 12:37 PM,,22/May/26 12:32 PM,,0,"Objective: verify that the proximity radius for spatial checks is configurable.
+
+Steps:
+1. Set the PowerPlant proximity radius to 5 cells (default: 3)
+2. Place a PowerPlant 4 cells from a residential building
+3. Advance one tick
+
+Expected:
+
+* With radius 5 the residential building contributes to population growth
+* With radius 3 (default) it would not have contributed",,Giulio Sacchetto,Jacopo Fraccaro,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,SCL-38,,,,,0|i000af:,Week 4,,,,,,,,Done,22/May/26 12:32 PM
+[TC-07.01] Activate Industrial Expansion policy,SCL-75,10215,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,28/May/26 11:42 AM,,28/May/26 11:42 AM,,0,"Objective: verify the effects of the Industrial Expansion policy on indices and metrics.
+
+Steps:
+1. Create a city with mixed buildings (Industrial, Residential, Park)
+2. Activate the ""Industrial Expansion"" policy
+3. Advance several ticks
+4. Record Jobs, Budget, Pollution
+
+Expected:
+- Jobs and Budget are boosted compared to a no-policy scenario
+- Pollution is higher compared to a no-policy scenario
+- The active policy is visible in the dashboard",,Giulio Sacchetto,Jacopo Fraccaro,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,SCL-39,,,,,0|i000an:,Week 4,Week 5,,,,,,"21/May/26 9:31 AM;712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1;nell’event log non viene registrato il momento in cui viene attivata la industrial policy. 
+
+la pollution non varia cambiando la policy, aumenta in maniera sempre costante
+
+piccolo bug da sistemare è che nel momento in cui il livello del job è ad esempio 97, se vado a rimuovere tutte le industre, il livello rimane bloccato a 97 nonostante non ci siano lavori da fare
+
+per quanto riguarda i posti di lavoro, anche questi non variano più di tanto se si cambia la politica. Indipendentemente dalla policy inserita, in pochi tick il livello del job arriva al 100
+
+[~accountid:712020:1af024eb-f650-45f8-9bf5-426708cd0f24] ",Done,28/May/26 11:42 AM
+[TC-07.02] Activate Environmental Tax policy,SCL-76,10216,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,28/May/26 11:42 AM,,28/May/26 11:42 AM,,0,"Objective: verify the effects of the Environmental Tax policy on indices and metrics.
+
+Steps:
+1. Create a city with mixed buildings
+2. Activate the ""Environmental Tax"" policy
+3. Advance several ticks
+4. Record Health, Safety, Pollution, Budget
+
+Expected:
+- Health and Safety are boosted
+- Pollution is reduced
+- Budget is penalised
+- The active policy is visible in the dashboard",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-39,,,,,0|i000av:,Week 4,Week 5,,,,,,,Done,28/May/26 11:42 AM
+[TC-07.03] Change policy at runtime,SCL-77,10217,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,28/May/26 11:47 AM,,28/May/26 11:47 AM,,0,"Objective: verify that the policy can be changed at runtime and that effects are visible from the next tick.
+
+Steps:
+1. Create a city with buildings and activate Industrial Expansion
+2. Advance 3 ticks, record metrics
+3. Change policy to Environmental Tax
+4. Advance 3 ticks, record metrics
+
+Expected:
+- Only one policy is active at a time
+- The policy change is effective from the next tick
+- Metrics reflect the new policy after the change
+- The dashboard shows the currently active policy",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-39,,,,,0|i000b3:,Week 4,Week 5,,,,,,,Done,28/May/26 11:47 AM
+[TC-07.04] Engine depends only on the CityPolicy interface,SCL-78,10218,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,28/May/26 11:52 AM,,28/May/26 11:52 AM,,0,"Objective: verify that the engine depends only on the CityPolicy interface and not on concrete policy classes.
+
+Steps:
+1. Examine the source code of SimulationEngine
+2. Verify there are no imports or references to IndustrialExpansionPolicy or EnvironmentalTaxPolicy
+3. Create a new test policy implementing CityPolicy
+4. Activate it in the engine
+
+Expected:
+- SimulationEngine does not reference concrete policy classes
+- A new policy works without modifying the engine (Open/Closed Principle)",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-39,,,,,0|i000bb:,Week 4,Week 5,,,,,,,Done,28/May/26 11:52 AM
+[TC-08.01] Dashboard displays all metrics and indices in real time,SCL-79,10219,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:48 AM,,25/May/26 8:48 AM,,0,"Objective: verify that the dashboard displays all required data.
+
+Steps:
+1. Create a new city
+2. Verify the presence of: Budget, Population, Pollution
+3. Verify the presence of: Jobs, Health, Safety
+4. Verify the presence of: Happiness
+5. Verify the active policy is shown in the header
+
+Expected:
+- All 7 values (Budget, Population, Pollution, Jobs, Health, Safety, Happiness) are visible
+- The active policy is shown in the dashboard header",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-40,,,,,0|i000bj:,Week 4,,,,,,,,Done,25/May/26 8:48 AM
+[TC-08.02] Dashboard updates after tick and user actions,SCL-80,10220,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:52 AM,,25/May/26 8:52 AM,,0,"Objective: verify that the dashboard updates automatically after every tick and every place/demolish action.
+
+Steps:
+1. Create a city, record dashboard values
+2. Place a building, verify the budget is immediately updated
+3. Advance one tick, verify all metrics are updated
+4. Demolish a building, verify the update
+
+Expected:
+
+* After each action, dashboard values update automatically without manual refresh
+* Values reflect the current City State",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-40,,,,,0|i000br:,Week 4,,,,,,,,Done,25/May/26 8:52 AM
+[TC-08.03] Historical chart of metrics per tick,SCL-81,10221,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:53 AM,,25/May/26 8:53 AM,,0,"Objective: verify the presence and correctness of the historical metrics chart.
+
+Steps:
+1. Create a city with buildings
+2. Advance 10 ticks
+3. Observe the historical chart in the dashboard
+
+Expected:
+- A chart showing the historical trend of each metric and index over time is present
+- Data matches the actual values recorded at each tick",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-40,,,,,0|i000bz:,Week 4,,,,,,,,Done,25/May/26 8:53 AM
+[TC-09.01] Log records metric and index deltas for every tick,SCL-83,10223,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:58 AM,,25/May/26 8:58 AM,,0,"Objective: verify that the event log records deltas for all metrics and indices after every tick.
+
+Steps:
+1. Create a city with buildings
+2. Advance one tick
+3. Read the event log in the dashboard panel
+
+Expected:
+- The event log contains deltas for: Budget, Population, Pollution, Happiness
+- The event log contains deltas for: Jobs, Health, Safety
+- Delta values correspond to the actual changes",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-41,,,,,0|i000cf:,Week 4,,,,,,,,Done,25/May/26 8:58 AM
+[TC-09.02] Log records spatial rule violations,SCL-84,10224,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:00 AM,,25/May/26 9:00 AM,,0,"Objective: verify that spatial and resource rule violations are recorded in the log with coordinates and type.
+
+Steps:
+1. Create a city with a residential building and no PowerPlant in radius
+2. Advance one tick
+3. Read the event log
+
+Expected:
+- The event log contains an entry with the affected cell coordinates
+- The violated rule type is indicated (e.g. ""no power plant in radius"")",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-41,,,,,0|i000cn:,Week 4,,,,,,,,Done,25/May/26 9:00 AM
+[TC-09.03] Log records policy changes,SCL-85,10225,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:06 AM,,25/May/26 9:06 AM,,0,"Objective: verify that the log records policy changes with old and new policy names.
+
+Steps:
+1. Create a city with Industrial Expansion policy active
+2. Change policy to Environmental Tax
+3. Read the event log
+
+Expected:
+- The event log contains an entry reporting the name of the previous policy and the newly activated policy",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-41,,,,,0|i000cv:,Week 4,,,,,,,,Done,25/May/26 9:06 AM
+[TC-09.04] Logger implemented as Observer,SCL-86,10226,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:05 AM,,25/May/26 9:05 AM,,0,"Objective: verify that StatusLogger is implemented as an Observer of the City State.
+
+Steps:
+1. Examine the source code of StatusLogger
+2. Verify it implements CityStateObserver
+3. Verify it has no direct coupling with SimulationEngine
+
+Expected:
+- StatusLogger implements CityStateObserver
+- No import or direct dependency on SimulationEngine",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-41,,,,,0|i000d3:,Week 4,,,,,,,,Done,25/May/26 9:05 AM
+[TC-09.05] Log browsable for previous ticks,SCL-87,10227,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:06 AM,,25/May/26 9:06 AM,,0,"Objective: verify that the log is navigable and consultable for past ticks.
+
+Steps:
+1. Create a city and advance 5 ticks
+2. In the log panel, navigate to previous ticks (1, 2, 3, 4)
+
+Expected:
+- Log entries for each past tick can be viewed
+- Each tick shows its own separate entries",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-41,,,,,0|i000db:,Week 4,,,,,,,,Done,25/May/26 9:06 AM
+[TC-10.01] Save City State to JSON file,SCL-88,10228,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,21/May/26 11:30 AM,,21/May/26 11:30 AM,,0,"Objective: verify that the Save City command correctly serialises the complete state.
+
+Steps:
+1. Create a city with buildings, advance 5 ticks, activate a policy
+2. Execute the ""Save City"" command
+3. Open the generated JSON file and verify its content
+
+Expected:
+- The JSON file contains: full grid (cell positions and entity types), Budget, Population, Pollution, Jobs, Health, Safety, tick number, active policy name
+- A confirmation message is shown after saving",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-42,,,,,0|i000dj:,Week 4,,,,,,,,Done,21/May/26 11:30 AM
+[TC-10.02] Error during save,SCL-89,10229,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,21/May/26 11:32 AM,,21/May/26 11:32 AM,,0,"Objective: verify error handling when saving fails.
+
+Steps:
+1. Create a city with data
+2. Attempt to save to an invalid or write-protected path
+
+Expected:
+- The save fails without crashing
+- A clear error message is shown to the user",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-42,,,,,0|i000dr:,Week 4,,,,,,,,Done,21/May/26 11:32 AM
+[TC-10.03] Saved file reloadable without data loss,SCL-90,10230,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,21/May/26 11:32 AM,,21/May/26 11:32 AM,,0,"Objective: verify that a saved file can be deserialised without data loss.
+
+Steps:
+1. Create a city, place various buildings, advance 10 ticks
+2. Save the state
+3. Load the state from the saved file
+4. Compare all metrics, indices, grid, and policy with pre-save values
+
+Expected:
+- All values (metrics, indices, grid, tick, policy) are identical before and after the save/load cycle
+- No data is lost",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-42,,,,,0|i000dz:,Week 4,,,,,,,,Done,21/May/26 11:32 AM
+[TC-11.01] Load City State from JSON file,SCL-91,10231,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,21/May/26 11:33 AM,,21/May/26 11:33 AM,,0,"Objective: verify that the Load City command correctly restores the complete state.
+
+Steps:
+1. Save a city with buildings, metrics, and a configured policy
+2. Create a new city (clean state)
+3. Execute the ""Load City"" command and select the saved file
+4. Verify grid, metrics, indices, tick, and policy
+
+Expected:
+- The grid, global metrics, Satisfaction Indices, tick number, and active policy are restored exactly as saved
+- The dashboard reflects the restored state
+- The simulation can proceed from the next tick",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-43,,,,,0|i000e7:,Week 4,,,,,,,,Done,21/May/26 11:33 AM
+[TC-11.02] Error handling for missing or malformed file,SCL-92,10232,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,26/May/26 10:43 AM,25/May/26 10:00 PM,26/May/26 10:43 AM,,0,"Objective: verify error handling when the file is missing or malformed.
+
+Steps:
+1. Attempt to load a non-existent file
+2. Attempt to load a malformed JSON file (invalid syntax)
+
+Expected:
+- In both cases a clear error message is shown
+- The current simulation state is not modified
+- The application does not crash",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-43,,,,,0|i000ef:,Week 4,Week 5,,,,,,,Done,26/May/26 10:43 AM
+[TC-12.01] Demolish building with budget refund,SCL-93,10233,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:26 AM,,25/May/26 8:26 AM,,0,"Objective: verify building demolition with partial refund of construction cost.
+
+Steps:
+1. Create a city with roads and a building (e.g. Residential)
+2. Record the current budget
+3. Select the occupied cell and execute the Demolish command
+4. Verify budget and cell status
+
+Expected:
+- The building is removed from the grid
+- The cell returns to empty status and is available for new construction
+- The budget is increased by a configurable percentage of the original construction cost",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-44,,,,,0|i000en:,Week 4,,,,,,,,Done,25/May/26 8:26 AM
+[TC-12.02] Metrics recalculated after demolition,SCL-94,10234,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:27 AM,,25/May/26 8:27 AM,,0,"Objective: verify that metrics and indices are recalculated after a demolition.
+
+Steps:
+1. Create a city with a Park (which increases Health and Safety)
+2. Advance one tick, record Health and Safety
+3. Demolish the Park
+4. Advance one tick, record Health and Safety
+
+Expected:
+- After demolition, at the next tick Health and Safety no longer receive the Park's contribution
+- The City State correctly reflects the absence of the building",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-44,,,,,0|i000ev:,Week 4,,,,,,,,Done,25/May/26 8:27 AM
+[TC-12.03] Demolishing infrastructure triggers rule violations,SCL-95,10235,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 8:39 AM,25/May/26 9:54 PM,25/May/26 8:39 AM,,0,"Objective: verify that demolishing a critical infrastructure generates spatial rule violations.
+
+Steps:
+1. Create a city with a PowerPlant, a WaterTower and residential buildings within radius
+2. Verify that population grows normally
+3. Demolish the PowerPlant
+4. Advance one tick
+
+Expected:
+
+* Residential buildings in the former PowerPlant radius no longer contribute to population growth
+* The event log records rule violations for the affected cells",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-44,,,,,0|i000f3:,Week 4,,,,,,,,Done,25/May/26 8:39 AM
+[TC-13.01] Resource production tracking (electricity and water),SCL-96,10236,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 7:17 PM,31/May/26 12:12 PM,25/May/26 7:17 PM,,0,"Objective: verify that PowerPlant and WaterTower produce resources correctly.
+
+Steps:
+1. Create a new city with roads
+2. Place a PowerPlant and a WaterTower
+3. Advance one tick
+4. Verify electricity and water levels in the dashboard
+
+Expected:
+- Electricity has increased by the defined amount for PowerPlant
+- Water has increased by the defined amount for WaterTower
+- Levels are visible in the dashboard",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-45,,,,,0|i000fb:,Week 4,,,,,,,,Done,25/May/26 7:17 PM
+[TC-13.02] Resource consumption by buildings,SCL-97,10237,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,27/May/26 5:07 PM,31/May/26 12:12 PM,27/May/26 5:07 PM,,0,"Objective: verify that residential, commercial, and industrial buildings consume electricity and water.
+
+Steps:
+1. Create a city with PowerPlant, WaterTower, and various buildings (Residential, Commercial, Industrial)
+2. Advance one tick
+3. Verify the net balance of electricity and water
+
+Expected:
+- Each building type consumes the defined amount of electricity and water per tick
+- The net balance (production - consumption) is computed correctly",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-45,,,,,0|i000fj:,Week 4,Week 5,,,,,,,Done,27/May/26 5:07 PM
+[TC-13.04] Resource levels visible in the dashboard,SCL-99,10239,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:58 PM,31/May/26 12:12 PM,25/May/26 9:58 PM,,0,"Objective: verify that electricity and water are displayed in the dashboard.
+
+Steps:
+1. Create a city with PowerPlant and WaterTower
+2. Observe the dashboard
+
+Expected:
+- Electricity and water levels are visible in the dashboard
+- They update automatically after each tick",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-45,,,,,0|i000fz:,Week 4,,,,,,,,Done,25/May/26 9:58 PM
+[TC-14.01] Fire event removes buildings and reduces budget,SCL-100,10240,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:11 AM,,25/May/26 9:11 AM,,0,"Objective: verify that the Fire event removes buildings from the grid and reduces the budget.
+
+Steps:
+1. Create a city with multiple buildings
+2. Set the Fire probability to 100% (for deterministic testing)
+3. Advance one tick
+
+Expected:
+- One or more buildings are removed from the grid
+- The budget is reduced
+- The event is recorded in the event log with its effects on metrics and indices",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-46,,,,,0|i000g7:,Week 4,,,,,,,,Done,25/May/26 9:11 AM
+[TC-14.02] Heatwave event doubles electricity consumption,SCL-101,10241,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:16 AM,,25/May/26 9:16 AM,,0,"Objective: verify that the Heatwave event doubles electricity consumption for the configured duration.
+
+Steps:
+1. Create a city with buildings and a PowerPlant, record electricity consumption
+2. Set the Heatwave probability to 100%
+3. Advance one tick
+4. Verify electricity consumption
+5. Advance ticks until the event expires
+
+Expected:
+- Electricity consumption of all buildings is doubled during the event
+- The effect lasts the configured number of ticks
+- After expiry consumption returns to normal
+- Correct interaction with the resource system (US-13)",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-46,,,,,0|i000gf:,Week 4,,,,,,,,Done,25/May/26 9:16 AM
+[TC-14.03] Economic Crash event and its effects,SCL-102,10242,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:38 AM,25/May/26 9:18 AM,,25/May/26 9:18 AM,,0,"Objective: verify the effects of the Economic Crash event on metrics.
+
+Steps:
+1. Create a city with a stable economy
+2. Set the Economic Crash probability to 100%
+3. Advance one tick
+4. Verify metrics
+
+Expected:
+- Metrics are modified according to the defined effects of Economic Crash
+- The event is recorded in the event log with details",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-46,,,,,0|i000gn:,Week 4,,,,,,,,Done,25/May/26 9:18 AM
+[TC-14.05] Events recorded in the event log,SCL-104,10244,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:39 AM,25/May/26 9:21 AM,,25/May/26 9:21 AM,,0,"Objective: verify that all random events are recorded in the log.
+
+Steps:
+1. Trigger each event type (Fire, Heatwave, Economic Crash)
+2. Verify the event log after each event
+
+Expected:
+- Each event is recorded with type and effects on metrics and indices
+- Entries are browsable in the log panel",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-46,,,,,0|i000h3:,Week 4,,,,,,,,Done,25/May/26 9:21 AM
+[TC-15.01] Building effects on Satisfaction Indices,SCL-105,10245,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:39 AM,27/May/26 5:20 PM,,27/May/26 5:20 PM,,0,"Objective: verify that each building type correctly modifies the Satisfaction Indices.
+
+Steps:
+1. Create a city with roads and a PowerPlant
+2. Place only one Industrial building, advance one tick, record Jobs and Health
+3. Repeat with Park (Health, Safety) and Commercial (Jobs, Health)
+
+Expected:
+- Industrial: Jobs increases, Health decreases
+- Park: Health increases, Safety increases
+- Commercial: Jobs increases, Health increases
+- Deltas correspond to configured values",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-47,,,,,0|i000hb:,Week 4,Week 5,,,,,,,Done,27/May/26 5:20 PM
+[TC-15.02] Policy modifies index weights,SCL-106,10246,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:39 AM,28/May/26 10:25 AM,,28/May/26 10:25 AM,,0,"Objective: verify that each policy modifies the Satisfaction Index weights as specified.
+
+Steps:
+1. Create identical cities (same buildings) in two sessions
+2. Session A: activate Industrial Expansion, advance 5 ticks
+3. Session B: activate Environmental Tax, advance 5 ticks
+4. Compare Jobs, Health, Safety
+
+Expected:
+- With Industrial Expansion: Jobs is higher than with Environmental Tax
+- With Environmental Tax: Health and Safety are higher than with Industrial Expansion
+- Differences correspond to the modifiers defined for each policy",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-47,,,,,0|i000hj:,Week 4,Week 5,,,,,,,Done,28/May/26 10:25 AM
+[TC-15.03] End-to-end causal chain: buildings → indices → derived metrics,SCL-107,10247,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:39 AM,28/May/26 11:40 AM,,28/May/26 11:40 AM,,0,"Objective: verify the complete causal chain from buildings and policy to Happiness and Population growth.
+
+Steps:
+1. Create a city with roads, PowerPlant, WaterTower
+2. Place 3 Parks (increase Health and Safety)
+3. Activate Environmental Tax (boosts Health and Safety)
+4. Advance 5 ticks
+5. Record Health, Safety, Happiness, Jobs, Population
+
+Expected:
+- Health and Safety are high due to Parks + policy
+- Happiness = f(Health, Safety) matches the formula
+- Population growth = g(Jobs) matches the formula
+- Changing buildings or policy causes indices and derived metrics to change consistently",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-47,,,,,0|i000hr:,Week 4,Week 5,,,,,,,Done,28/May/26 11:40 AM
+[TC-15.04] Indices stay within range 0-100,SCL-108,10248,Test,Done,SCL,SimCity Lite Engine,software,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Your first project,,Done,,,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,Jacopo Fraccaro,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,10/May/26 11:39 AM,25/May/26 7:22 PM,,25/May/26 7:22 PM,,0,"Objective: verify that Satisfaction Indices always remain within the range 0-100.
+
+Steps:
+1. Create a city with many Parks (to push Health and Safety towards 100)
+2. Advance many ticks
+3. Create a city with many Industrial buildings (to push Health towards 0)
+4. Advance many ticks
+
+Expected:
+- No index exceeds 100 or falls below 0
+- Values are clamped at the range boundaries",,Jacopo Fraccaro,,712020:1af024eb-f650-45f8-9bf5-426708cd0f24,,,,,,,,,,SCL-47,,,,,0|i000hz:,Week 4,,,,,,,,Done,25/May/26 7:22 PM
