@@ -1,5 +1,5 @@
 Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Description,Environment,Watchers,Watchers,Watchers Id,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Outward issue link (Test),Attachment,Custom field (Development),Custom field (Issue color),Custom field (Project),Custom field (Rank),Sprint,Sprint,Custom field (Start date),Custom field (Story point estimate),Custom field (Team),Custom field (Vulnerability),Custom field (Vulnerability),Comment,Status Category,Status Category Changed
-[TC-01.01] Create new city with default grid and budget,SCL-53,10193,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:12 AM,31/May/26 12:16 PM,25/May/26 8:12 AM,,0,"Objective: verify that the New City command correctly initializes the simulation with default parameters.
+[TC-01.01] Create new city with default grid and budget,SCL-53,10193,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:12 AM,31/May/26 12:16 PM,25/May/26 8:12 AM,,0,"Objective: verify that the New City command correctly initializes the simulation with default parameters.
 
 Steps:
 1. Launch the application
@@ -13,7 +13,7 @@ Expected:
 - Budget is set to the default value defined in configuration
 - No cell contains buildings or infrastructure
 - Tick counter is zero",,,,,,,,,,,,,,SCL-33,,,,,0|i0005r:,Week 4,,,,,,,,Done,25/May/26 8:12 AM
-[TC-01.02] Global metrics and Satisfaction Indices initialized to default values,SCL-54,10194,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:13 AM,18/May/26 8:57 AM,25/May/26 8:13 AM,,0,"Objective: verify that all direct metrics and satisfaction indices are correctly initialized when a new city is created.
+[TC-01.02] Global metrics and Satisfaction Indices initialized to default values,SCL-54,10194,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:13 AM,18/May/26 8:57 AM,25/May/26 8:13 AM,,0,"Objective: verify that all direct metrics and satisfaction indices are correctly initialized when a new city is created.
 
 Steps:
 1. Execute the ""New City"" command
@@ -28,7 +28,7 @@ Expected:
 - Jobs, Health, Safety = 50/100 (default)
 - Happiness is computed as a derived function of Health and Safety; it is not an independent field
 - Tick counter = 0",,,,,,,,,,,,,,SCL-33,,,,,0|i0005z:,Week 4,,,,,,,,Done,25/May/26 8:13 AM
-[TC-02.01] Place a building on an empty cell with sufficient budget,SCL-55,10195,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:15 AM,,25/May/26 8:15 AM,,0,"Objective: verify correct placement of a building on an empty cell connected to the road network.
+[TC-02.01] Place a building on an empty cell with sufficient budget,SCL-55,10195,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:15 AM,,25/May/26 8:15 AM,,0,"Objective: verify correct placement of a building on an empty cell connected to the road network.
 
 Steps:
 1. Create a new city
@@ -40,7 +40,7 @@ Expected:
 - The building is visible on the grid in the selected cell
 - The construction cost has been deducted from the budget
 - The cell is marked as occupied",,,,,,,,,,,,,,SCL-34,,,,,0|i00067:,Week 4,,,,,,,,Done,25/May/26 8:15 AM
-[TC-02.02] Reject placement on an already occupied cell,SCL-56,10196,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:16 AM,,25/May/26 8:16 AM,,0,"Objective: verify that the system rejects placement on an occupied cell.
+[TC-02.02] Reject placement on an already occupied cell,SCL-56,10196,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:16 AM,,25/May/26 8:16 AM,,0,"Objective: verify that the system rejects placement on an occupied cell.
 
 Steps:
 1. Create a new city
@@ -51,7 +51,7 @@ Expected:
 - Placement is rejected
 - An error message is shown indicating the cell is already occupied
 - The budget is not modified",,,,,,,,,,,,,,SCL-34,,,,,0|i0006f:,Week 4,,,,,,,,Done,25/May/26 8:16 AM
-[TC-02.03] Reject placement without road network connection,SCL-57,10197,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:17 AM,,25/May/26 8:17 AM,,0,"Objective: verify that a building (other than Road) cannot be placed if not adjacent to the road network.
+[TC-02.03] Reject placement without road network connection,SCL-57,10197,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:17 AM,,25/May/26 8:17 AM,,0,"Objective: verify that a building (other than Road) cannot be placed if not adjacent to the road network.
 
 Steps:
 1. Create a new city
@@ -61,7 +61,7 @@ Expected:
 - Placement is rejected
 - An error message related to missing road connection is shown
 - The budget is not modified",,,,,,,,,,,,,,SCL-34,,,,,0|i0006n:,Week 4,,,,,,,,Done,25/May/26 8:17 AM
-[TC-02.04] Reject placement with insufficient budget,SCL-58,10198,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:18 AM,,25/May/26 8:18 AM,,0,"Objective: verify that the system rejects placement when the budget is insufficient.
+[TC-02.04] Reject placement with insufficient budget,SCL-58,10198,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:18 AM,,25/May/26 8:18 AM,,0,"Objective: verify that the system rejects placement when the budget is insufficient.
 
 Steps:
 1. Create a new city
@@ -72,7 +72,7 @@ Expected:
 - Placement is rejected
 - An error message related to insufficient budget is shown
 - The budget is not modified",,,,,,,,,,,,,,SCL-34,,,,,0|i0006v:,Week 4,,,,,,,,Done,25/May/26 8:18 AM
-[TC-02.05] All building types are placeable and visually distinguishable,SCL-59,10199,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:19 AM,,25/May/26 8:19 AM,,0,"Objective: verify that every entity type can be placed and is visually distinguishable on the grid.
+[TC-02.05] All building types are placeable and visually distinguishable,SCL-59,10199,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:19 AM,,25/May/26 8:19 AM,,0,"Objective: verify that every entity type can be placed and is visually distinguishable on the grid.
 
 Steps:
 1. Create a new city
@@ -83,7 +83,7 @@ Steps:
 Expected:
 - Every building type is placed correctly
 - Each type is visually distinguishable from the others on the grid",,,,,,,,,,,,,,SCL-34,,,,,0|i00073:,Week 4,,,,,,,,Done,25/May/26 8:19 AM
-[TC-02.06] Health penalty for industrial building near residential,SCL-60,10200,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:21 AM,,25/May/26 8:21 AM,,0,"Objective: verify that an industrial building placed within 2 cells of a residential building applies a negative modifier to the Health index.
+[TC-02.06] Health penalty for industrial building near residential,SCL-60,10200,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:21 AM,,25/May/26 8:21 AM,,0,"Objective: verify that an industrial building placed within 2 cells of a residential building applies a negative modifier to the Health index.
 
 Steps:
 1. Create a new city with roads
@@ -95,7 +95,7 @@ Steps:
 Expected:
 - The Health index is lower compared to a scenario without industrial proximity
 - The negative modifier is configurable",,,,,,,,,,,,,,SCL-34,,,,,0|i0007b:,Week 4,,,,,,,,Done,25/May/26 8:21 AM
-"[TC-02.07] Per-tick effects of buildings on Budget, Pollution, and Indices",SCL-61,10201,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:24 AM,,25/May/26 8:24 AM,,0,"Objective: verify that each building type applies correct effects on metrics and indices at every tick.
+"[TC-02.07] Per-tick effects of buildings on Budget, Pollution, and Indices",SCL-61,10201,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:24 AM,,25/May/26 8:24 AM,,0,"Objective: verify that each building type applies correct effects on metrics and indices at every tick.
 
 Steps:
 1. Create a new city with roads and a PowerPlant
@@ -108,7 +108,7 @@ Expected:
 - Commercial: Jobs and Health increase
 - Park: Budget decreases, Health and Safety increase
 - Deltas correspond to configured values",,,,,,,,,,,,,,SCL-34,,,,,0|i0007j:,Week 4,,,,,,,,Done,25/May/26 8:24 AM
-[TC-03.01] City State contains all metrics and indices,SCL-62,10202,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,20/May/26 10:45 PM,,20/May/26 10:45 PM,,0,"Objective: verify that the City State object exposes all required fields.
+[TC-03.01] City State contains all metrics and indices,SCL-62,10202,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,20/May/26 10:45 PM,,20/May/26 10:45 PM,,0,"Objective: verify that the City State object exposes all required fields.
 
 Steps:
 1. Create a new city
@@ -120,7 +120,7 @@ Expected:
 - Budget, Population, Pollution are present as direct metrics
 - Jobs, Health, Safety are present as Satisfaction Indices with values in the range 0-100
 - Happiness is present as a derived metric",,,,,,,,,,,,,,SCL-35,,,,,0|i0007r:,Week 4,,,,,,,,Done,20/May/26 10:45 PM
-[TC-03.02] Happiness derived from Health and Safety,SCL-63,10203,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,27/May/26 11:42 AM,30/May/26 11:10 AM,27/May/26 11:42 AM,,0,"Objective: verify that Happiness is correctly computed as a function of Health and Safety, and is not an independent field.
+[TC-03.02] Happiness derived from Health and Safety,SCL-63,10203,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,27/May/26 11:42 AM,30/May/26 11:10 AM,27/May/26 11:42 AM,,0,"Objective: verify that Happiness is correctly computed as a function of Health and Safety, and is not an independent field.
 
 Steps:
 1. Create a new city
@@ -132,7 +132,7 @@ Expected:
 - Happiness = configured function of Health and Safety
 - Changing only Health or Safety causes Happiness to change accordingly
 - Happiness cannot be modified directly",,,,,,,,,,,,,,SCL-35,,,,,0|i0007z:,Week 4,Week 5,,,,,,,Done,27/May/26 11:42 AM
-[TC-03.03] Population growth derived from Jobs index,SCL-64,10204,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,27/May/26 4:20 PM,,27/May/26 4:20 PM,,0,"Objective: verify that population growth is computed as a function of the Jobs index.
+[TC-03.03] Population growth derived from Jobs index,SCL-64,10204,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,27/May/26 4:20 PM,,27/May/26 4:20 PM,,0,"Objective: verify that population growth is computed as a function of the Jobs index.
 
 Steps:
 1. Create a new city with roads, PowerPlant, and WaterTower
@@ -143,7 +143,7 @@ Steps:
 Expected:
 - Population growth per tick matches the configured function g(Jobs)
 - Without buildings that increase Jobs, population does not grow",,,,,,,,,,,,,,SCL-35,,,,,0|i00087:,Week 4,Week 5,,,,,,,Done,27/May/26 4:20 PM
-[TC-03.04] City State updates via controlled methods,SCL-65,10205,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 10:32 AM,,25/May/26 10:32 AM,,0,"Objective: verify that no building directly modifies City State fields and that all updates go through controlled methods.
+[TC-03.04] City State updates via controlled methods,SCL-65,10205,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 10:32 AM,,25/May/26 10:32 AM,,0,"Objective: verify that no building directly modifies City State fields and that all updates go through controlled methods.
 
 Steps:
 1. Examine the source code of concrete building classes
@@ -258,7 +258,7 @@ Expected:
 
 * With radius 5 the residential building contributes to population growth
 * With radius 3 (default) it would not have contributed",,Giulio Sacchetto,,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,,,,,,SCL-38,,,,,0|i000af:,Week 4,,,,,,,,Done,22/May/26 12:32 PM
-[TC-07.01] Activate Industrial Expansion policy,SCL-75,10215,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,28/May/26 11:42 AM,,28/May/26 11:42 AM,,0,"Objective: verify the effects of the Industrial Expansion policy on indices and metrics.
+[TC-07.01] Activate Industrial Expansion policy,SCL-75,10215,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,28/May/26 11:42 AM,,28/May/26 11:42 AM,,0,"Objective: verify the effects of the Industrial Expansion policy on indices and metrics.
 
 Steps:
 1. Create a city with mixed buildings (Industrial, Residential, Park)
@@ -278,7 +278,7 @@ piccolo bug da sistemare è che nel momento in cui il livello del job è ad esem
 per quanto riguarda i posti di lavoro, anche questi non variano più di tanto se si cambia la politica. Indipendentemente dalla policy inserita, in pochi tick il livello del job arriva al 100
 
 [~accountid:] ",Done,28/May/26 11:42 AM
-[TC-07.02] Activate Environmental Tax policy,SCL-76,10216,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,28/May/26 11:42 AM,,28/May/26 11:42 AM,,0,"Objective: verify the effects of the Environmental Tax policy on indices and metrics.
+[TC-07.02] Activate Environmental Tax policy,SCL-76,10216,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,28/May/26 11:42 AM,,28/May/26 11:42 AM,,0,"Objective: verify the effects of the Environmental Tax policy on indices and metrics.
 
 Steps:
 1. Create a city with mixed buildings
@@ -291,7 +291,7 @@ Expected:
 - Pollution is reduced
 - Budget is penalised
 - The active policy is visible in the dashboard",,,,,,,,,,,,,,SCL-39,,,,,0|i000av:,Week 4,Week 5,,,,,,,Done,28/May/26 11:42 AM
-[TC-07.03] Change policy at runtime,SCL-77,10217,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,28/May/26 11:47 AM,,28/May/26 11:47 AM,,0,"Objective: verify that the policy can be changed at runtime and that effects are visible from the next tick.
+[TC-07.03] Change policy at runtime,SCL-77,10217,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,28/May/26 11:47 AM,,28/May/26 11:47 AM,,0,"Objective: verify that the policy can be changed at runtime and that effects are visible from the next tick.
 
 Steps:
 1. Create a city with buildings and activate Industrial Expansion
@@ -304,7 +304,7 @@ Expected:
 - The policy change is effective from the next tick
 - Metrics reflect the new policy after the change
 - The dashboard shows the currently active policy",,,,,,,,,,,,,,SCL-39,,,,,0|i000b3:,Week 4,Week 5,,,,,,,Done,28/May/26 11:47 AM
-[TC-07.04] Engine depends only on the CityPolicy interface,SCL-78,10218,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,28/May/26 11:52 AM,,28/May/26 11:52 AM,,0,"Objective: verify that the engine depends only on the CityPolicy interface and not on concrete policy classes.
+[TC-07.04] Engine depends only on the CityPolicy interface,SCL-78,10218,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,28/May/26 11:52 AM,,28/May/26 11:52 AM,,0,"Objective: verify that the engine depends only on the CityPolicy interface and not on concrete policy classes.
 
 Steps:
 1. Examine the source code of SimulationEngine
@@ -315,7 +315,7 @@ Steps:
 Expected:
 - SimulationEngine does not reference concrete policy classes
 - A new policy works without modifying the engine (Open/Closed Principle)",,,,,,,,,,,,,,SCL-39,,,,,0|i000bb:,Week 4,Week 5,,,,,,,Done,28/May/26 11:52 AM
-[TC-08.01] Dashboard displays all metrics and indices in real time,SCL-79,10219,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:48 AM,,25/May/26 8:48 AM,,0,"Objective: verify that the dashboard displays all required data.
+[TC-08.01] Dashboard displays all metrics and indices in real time,SCL-79,10219,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:48 AM,,25/May/26 8:48 AM,,0,"Objective: verify that the dashboard displays all required data.
 
 Steps:
 1. Create a new city
@@ -327,7 +327,7 @@ Steps:
 Expected:
 - All 7 values (Budget, Population, Pollution, Jobs, Health, Safety, Happiness) are visible
 - The active policy is shown in the dashboard header",,,,,,,,,,,,,,SCL-40,,,,,0|i000bj:,Week 4,,,,,,,,Done,25/May/26 8:48 AM
-[TC-08.02] Dashboard updates after tick and user actions,SCL-80,10220,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:52 AM,,25/May/26 8:52 AM,,0,"Objective: verify that the dashboard updates automatically after every tick and every place/demolish action.
+[TC-08.02] Dashboard updates after tick and user actions,SCL-80,10220,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:52 AM,,25/May/26 8:52 AM,,0,"Objective: verify that the dashboard updates automatically after every tick and every place/demolish action.
 
 Steps:
 1. Create a city, record dashboard values
@@ -339,7 +339,7 @@ Expected:
 
 * After each action, dashboard values update automatically without manual refresh
 * Values reflect the current City State",,,,,,,,,,,,,,SCL-40,,,,,0|i000br:,Week 4,,,,,,,,Done,25/May/26 8:52 AM
-[TC-08.03] Historical chart of metrics per tick,SCL-81,10221,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:53 AM,,25/May/26 8:53 AM,,0,"Objective: verify the presence and correctness of the historical metrics chart.
+[TC-08.03] Historical chart of metrics per tick,SCL-81,10221,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:53 AM,,25/May/26 8:53 AM,,0,"Objective: verify the presence and correctness of the historical metrics chart.
 
 Steps:
 1. Create a city with buildings
@@ -349,7 +349,7 @@ Steps:
 Expected:
 - A chart showing the historical trend of each metric and index over time is present
 - Data matches the actual values recorded at each tick",,,,,,,,,,,,,,SCL-40,,,,,0|i000bz:,Week 4,,,,,,,,Done,25/May/26 8:53 AM
-[TC-09.01] Log records metric and index deltas for every tick,SCL-83,10223,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:58 AM,,25/May/26 8:58 AM,,0,"Objective: verify that the event log records deltas for all metrics and indices after every tick.
+[TC-09.01] Log records metric and index deltas for every tick,SCL-83,10223,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:58 AM,,25/May/26 8:58 AM,,0,"Objective: verify that the event log records deltas for all metrics and indices after every tick.
 
 Steps:
 1. Create a city with buildings
@@ -360,7 +360,7 @@ Expected:
 - The event log contains deltas for: Budget, Population, Pollution, Happiness
 - The event log contains deltas for: Jobs, Health, Safety
 - Delta values correspond to the actual changes",,,,,,,,,,,,,,SCL-41,,,,,0|i000cf:,Week 4,,,,,,,,Done,25/May/26 8:58 AM
-[TC-09.02] Log records spatial rule violations,SCL-84,10224,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:00 AM,,25/May/26 9:00 AM,,0,"Objective: verify that spatial and resource rule violations are recorded in the log with coordinates and type.
+[TC-09.02] Log records spatial rule violations,SCL-84,10224,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:00 AM,,25/May/26 9:00 AM,,0,"Objective: verify that spatial and resource rule violations are recorded in the log with coordinates and type.
 
 Steps:
 1. Create a city with a residential building and no PowerPlant in radius
@@ -370,7 +370,7 @@ Steps:
 Expected:
 - The event log contains an entry with the affected cell coordinates
 - The violated rule type is indicated (e.g. ""no power plant in radius"")",,,,,,,,,,,,,,SCL-41,,,,,0|i000cn:,Week 4,,,,,,,,Done,25/May/26 9:00 AM
-[TC-09.03] Log records policy changes,SCL-85,10225,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:06 AM,,25/May/26 9:06 AM,,0,"Objective: verify that the log records policy changes with old and new policy names.
+[TC-09.03] Log records policy changes,SCL-85,10225,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:06 AM,,25/May/26 9:06 AM,,0,"Objective: verify that the log records policy changes with old and new policy names.
 
 Steps:
 1. Create a city with Industrial Expansion policy active
@@ -379,7 +379,7 @@ Steps:
 
 Expected:
 - The event log contains an entry reporting the name of the previous policy and the newly activated policy",,,,,,,,,,,,,,SCL-41,,,,,0|i000cv:,Week 4,,,,,,,,Done,25/May/26 9:06 AM
-[TC-09.04] Logger implemented as Observer,SCL-86,10226,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:05 AM,,25/May/26 9:05 AM,,0,"Objective: verify that StatusLogger is implemented as an Observer of the City State.
+[TC-09.04] Logger implemented as Observer,SCL-86,10226,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:05 AM,,25/May/26 9:05 AM,,0,"Objective: verify that StatusLogger is implemented as an Observer of the City State.
 
 Steps:
 1. Examine the source code of StatusLogger
@@ -389,7 +389,7 @@ Steps:
 Expected:
 - StatusLogger implements CityStateObserver
 - No import or direct dependency on SimulationEngine",,,,,,,,,,,,,,SCL-41,,,,,0|i000d3:,Week 4,,,,,,,,Done,25/May/26 9:05 AM
-[TC-09.05] Log browsable for previous ticks,SCL-87,10227,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:06 AM,,25/May/26 9:06 AM,,0,"Objective: verify that the log is navigable and consultable for past ticks.
+[TC-09.05] Log browsable for previous ticks,SCL-87,10227,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:06 AM,,25/May/26 9:06 AM,,0,"Objective: verify that the log is navigable and consultable for past ticks.
 
 Steps:
 1. Create a city and advance 5 ticks
@@ -450,7 +450,7 @@ Expected:
 - In both cases a clear error message is shown
 - The current simulation state is not modified
 - The application does not crash",,,,,,,,,,,,,,SCL-43,,,,,0|i000ef:,Week 4,Week 5,,,,,,,Done,26/May/26 10:43 AM
-[TC-12.01] Demolish building with budget refund,SCL-93,10233,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:26 AM,,25/May/26 8:26 AM,,0,"Objective: verify building demolition with partial refund of construction cost.
+[TC-12.01] Demolish building with budget refund,SCL-93,10233,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:26 AM,,25/May/26 8:26 AM,,0,"Objective: verify building demolition with partial refund of construction cost.
 
 Steps:
 1. Create a city with roads and a building (e.g. Residential)
@@ -462,7 +462,7 @@ Expected:
 - The building is removed from the grid
 - The cell returns to empty status and is available for new construction
 - The budget is increased by a configurable percentage of the original construction cost",,,,,,,,,,,,,,SCL-44,,,,,0|i000en:,Week 4,,,,,,,,Done,25/May/26 8:26 AM
-[TC-12.02] Metrics recalculated after demolition,SCL-94,10234,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:27 AM,,25/May/26 8:27 AM,,0,"Objective: verify that metrics and indices are recalculated after a demolition.
+[TC-12.02] Metrics recalculated after demolition,SCL-94,10234,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:27 AM,,25/May/26 8:27 AM,,0,"Objective: verify that metrics and indices are recalculated after a demolition.
 
 Steps:
 1. Create a city with a Park (which increases Health and Safety)
@@ -473,7 +473,7 @@ Steps:
 Expected:
 - After demolition, at the next tick Health and Safety no longer receive the Park's contribution
 - The City State correctly reflects the absence of the building",,,,,,,,,,,,,,SCL-44,,,,,0|i000ev:,Week 4,,,,,,,,Done,25/May/26 8:27 AM
-[TC-12.03] Demolishing infrastructure triggers rule violations,SCL-95,10235,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 8:39 AM,25/May/26 9:54 PM,25/May/26 8:39 AM,,0,"Objective: verify that demolishing a critical infrastructure generates spatial rule violations.
+[TC-12.03] Demolishing infrastructure triggers rule violations,SCL-95,10235,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 8:39 AM,25/May/26 9:54 PM,25/May/26 8:39 AM,,0,"Objective: verify that demolishing a critical infrastructure generates spatial rule violations.
 
 Steps:
 1. Create a city with a PowerPlant, a WaterTower and residential buildings within radius
@@ -485,7 +485,7 @@ Expected:
 
 * Residential buildings in the former PowerPlant radius no longer contribute to population growth
 * The event log records rule violations for the affected cells",,,,,,,,,,,,,,SCL-44,,,,,0|i000f3:,Week 4,,,,,,,,Done,25/May/26 8:39 AM
-[TC-13.01] Resource production tracking (electricity and water),SCL-96,10236,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 7:17 PM,31/May/26 12:12 PM,25/May/26 7:17 PM,,0,"Objective: verify that PowerPlant and WaterTower produce resources correctly.
+[TC-13.01] Resource production tracking (electricity and water),SCL-96,10236,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 7:17 PM,31/May/26 12:12 PM,25/May/26 7:17 PM,,0,"Objective: verify that PowerPlant and WaterTower produce resources correctly.
 
 Steps:
 1. Create a new city with roads
@@ -497,7 +497,7 @@ Expected:
 - Electricity has increased by the defined amount for PowerPlant
 - Water has increased by the defined amount for WaterTower
 - Levels are visible in the dashboard",,,,,,,,,,,,,,SCL-45,,,,,0|i000fb:,Week 4,,,,,,,,Done,25/May/26 7:17 PM
-[TC-13.02] Resource consumption by buildings,SCL-97,10237,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,27/May/26 5:07 PM,31/May/26 12:12 PM,27/May/26 5:07 PM,,0,"Objective: verify that residential, commercial, and industrial buildings consume electricity and water.
+[TC-13.02] Resource consumption by buildings,SCL-97,10237,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,27/May/26 5:07 PM,31/May/26 12:12 PM,27/May/26 5:07 PM,,0,"Objective: verify that residential, commercial, and industrial buildings consume electricity and water.
 
 Steps:
 1. Create a city with PowerPlant, WaterTower, and various buildings (Residential, Commercial, Industrial)
@@ -507,7 +507,7 @@ Steps:
 Expected:
 - Each building type consumes the defined amount of electricity and water per tick
 - The net balance (production - consumption) is computed correctly",,,,,,,,,,,,,,SCL-45,,,,,0|i000fj:,Week 4,Week 5,,,,,,,Done,27/May/26 5:07 PM
-[TC-13.04] Resource levels visible in the dashboard,SCL-99,10239,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:58 PM,31/May/26 12:12 PM,25/May/26 9:58 PM,,0,"Objective: verify that electricity and water are displayed in the dashboard.
+[TC-13.04] Resource levels visible in the dashboard,SCL-99,10239,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:58 PM,31/May/26 12:12 PM,25/May/26 9:58 PM,,0,"Objective: verify that electricity and water are displayed in the dashboard.
 
 Steps:
 1. Create a city with PowerPlant and WaterTower
@@ -516,7 +516,7 @@ Steps:
 Expected:
 - Electricity and water levels are visible in the dashboard
 - They update automatically after each tick",,,,,,,,,,,,,,SCL-45,,,,,0|i000fz:,Week 4,,,,,,,,Done,25/May/26 9:58 PM
-[TC-14.01] Fire event removes buildings and reduces budget,SCL-100,10240,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:11 AM,,25/May/26 9:11 AM,,0,"Objective: verify that the Fire event removes buildings from the grid and reduces the budget.
+[TC-14.01] Fire event removes buildings and reduces budget,SCL-100,10240,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:11 AM,,25/May/26 9:11 AM,,0,"Objective: verify that the Fire event removes buildings from the grid and reduces the budget.
 
 Steps:
 1. Create a city with multiple buildings
@@ -527,7 +527,7 @@ Expected:
 - One or more buildings are removed from the grid
 - The budget is reduced
 - The event is recorded in the event log with its effects on metrics and indices",,,,,,,,,,,,,,SCL-46,,,,,0|i000g7:,Week 4,,,,,,,,Done,25/May/26 9:11 AM
-[TC-14.02] Heatwave event doubles electricity consumption,SCL-101,10241,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:16 AM,,25/May/26 9:16 AM,,0,"Objective: verify that the Heatwave event doubles electricity consumption for the configured duration.
+[TC-14.02] Heatwave event doubles electricity consumption,SCL-101,10241,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:16 AM,,25/May/26 9:16 AM,,0,"Objective: verify that the Heatwave event doubles electricity consumption for the configured duration.
 
 Steps:
 1. Create a city with buildings and a PowerPlant, record electricity consumption
@@ -541,7 +541,7 @@ Expected:
 - The effect lasts the configured number of ticks
 - After expiry consumption returns to normal
 - Correct interaction with the resource system (US-13)",,,,,,,,,,,,,,SCL-46,,,,,0|i000gf:,Week 4,,,,,,,,Done,25/May/26 9:16 AM
-[TC-14.03] Economic Crash event and its effects,SCL-102,10242,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:38 AM,25/May/26 9:18 AM,,25/May/26 9:18 AM,,0,"Objective: verify the effects of the Economic Crash event on metrics.
+[TC-14.03] Economic Crash event and its effects,SCL-102,10242,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:38 AM,25/May/26 9:18 AM,,25/May/26 9:18 AM,,0,"Objective: verify the effects of the Economic Crash event on metrics.
 
 Steps:
 1. Create a city with a stable economy
@@ -552,7 +552,7 @@ Steps:
 Expected:
 - Metrics are modified according to the defined effects of Economic Crash
 - The event is recorded in the event log with details",,,,,,,,,,,,,,SCL-46,,,,,0|i000gn:,Week 4,,,,,,,,Done,25/May/26 9:18 AM
-[TC-14.05] Events recorded in the event log,SCL-104,10244,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:39 AM,25/May/26 9:21 AM,,25/May/26 9:21 AM,,0,"Objective: verify that all random events are recorded in the log.
+[TC-14.05] Events recorded in the event log,SCL-104,10244,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:39 AM,25/May/26 9:21 AM,,25/May/26 9:21 AM,,0,"Objective: verify that all random events are recorded in the log.
 
 Steps:
 1. Trigger each event type (Fire, Heatwave, Economic Crash)
@@ -561,7 +561,7 @@ Steps:
 Expected:
 - Each event is recorded with type and effects on metrics and indices
 - Entries are browsable in the log panel",,,,,,,,,,,,,,SCL-46,,,,,0|i000h3:,Week 4,,,,,,,,Done,25/May/26 9:21 AM
-[TC-15.01] Building effects on Satisfaction Indices,SCL-105,10245,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:39 AM,27/May/26 5:20 PM,,27/May/26 5:20 PM,,0,"Objective: verify that each building type correctly modifies the Satisfaction Indices.
+[TC-15.01] Building effects on Satisfaction Indices,SCL-105,10245,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:39 AM,27/May/26 5:20 PM,,27/May/26 5:20 PM,,0,"Objective: verify that each building type correctly modifies the Satisfaction Indices.
 
 Steps:
 1. Create a city with roads and a PowerPlant
@@ -573,7 +573,7 @@ Expected:
 - Park: Health increases, Safety increases
 - Commercial: Jobs increases, Health increases
 - Deltas correspond to configured values",,,,,,,,,,,,,,SCL-47,,,,,0|i000hb:,Week 4,Week 5,,,,,,,Done,27/May/26 5:20 PM
-[TC-15.02] Policy modifies index weights,SCL-106,10246,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:39 AM,28/May/26 10:25 AM,,28/May/26 10:25 AM,,0,"Objective: verify that each policy modifies the Satisfaction Index weights as specified.
+[TC-15.02] Policy modifies index weights,SCL-106,10246,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:39 AM,28/May/26 10:25 AM,,28/May/26 10:25 AM,,0,"Objective: verify that each policy modifies the Satisfaction Index weights as specified.
 
 Steps:
 1. Create identical cities (same buildings) in two sessions
@@ -585,7 +585,7 @@ Expected:
 - With Industrial Expansion: Jobs is higher than with Environmental Tax
 - With Environmental Tax: Health and Safety are higher than with Industrial Expansion
 - Differences correspond to the modifiers defined for each policy",,,,,,,,,,,,,,SCL-47,,,,,0|i000hj:,Week 4,Week 5,,,,,,,Done,28/May/26 10:25 AM
-[TC-15.03] End-to-end causal chain: buildings → indices → derived metrics,SCL-107,10247,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:39 AM,28/May/26 11:40 AM,,28/May/26 11:40 AM,,0,"Objective: verify the complete causal chain from buildings and policy to Happiness and Population growth.
+[TC-15.03] End-to-end causal chain: buildings → indices → derived metrics,SCL-107,10247,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:39 AM,28/May/26 11:40 AM,,28/May/26 11:40 AM,,0,"Objective: verify the complete causal chain from buildings and policy to Happiness and Population growth.
 
 Steps:
 1. Create a city with roads, PowerPlant, WaterTower
@@ -599,7 +599,7 @@ Expected:
 - Happiness = f(Health, Safety) matches the formula
 - Population growth = g(Jobs) matches the formula
 - Changing buildings or policy causes indices and derived metrics to change consistently",,,,,,,,,,,,,,SCL-47,,,,,0|i000hr:,Week 4,Week 5,,,,,,,Done,28/May/26 11:40 AM
-[TC-15.04] Indices stay within range 0-100,SCL-108,10248,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,,,,,,,10/May/26 11:39 AM,25/May/26 7:22 PM,,25/May/26 7:22 PM,,0,"Objective: verify that Satisfaction Indices always remain within the range 0-100.
+[TC-15.04] Indices stay within range 0-100,SCL-108,10248,Test,Done,SCL,SimCity Lite Engine,software,,,Your first project,,Done,Giulio Sacchetto,712020:2c9aaa06-dad5-4c73-b21e-146ab00091d1,,,,,10/May/26 11:39 AM,25/May/26 7:22 PM,,25/May/26 7:22 PM,,0,"Objective: verify that Satisfaction Indices always remain within the range 0-100.
 
 Steps:
 1. Create a city with many Parks (to push Health and Safety towards 100)
